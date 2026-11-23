@@ -84,7 +84,7 @@ australia
 week-10-climate-futures-and-solutions-i
 scenario-database
 middle-of-the-road-baseline-sceanrio-ssp2
-middle-of-the-road-sceanrio-ssp2-45
+middle-of-the-road-sceanrio-ssp2-4.5
 current-policies-and-trends-scenario-co_curpol
 sustainable-development-scenario-ssp1
 mitigation-scenarios

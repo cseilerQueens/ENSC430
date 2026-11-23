@@ -91,32 +91,17 @@
 <li>Download, unzip, and move folder to a data folder in your working directory.</li>
 <li>The files that you downloaded are in CSV format. You can open them in R like this:</li>
 </ul>
-<div class="sourceCode" id="cb178"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb163"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.pfaffikus.de">vars</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/duncanobrien/EWSmethods">EWSmethods</a></span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb179"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb164"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data.sa3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51122000/shared_files/FLX_BR-Sa3_FLUXNET2015_SUBSET_2000-2004_1-4/FLX_BR-Sa3_FLUXNET2015_SUBSET_DD_2000-2004_1-4.csv"</span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">data.sa3</span><span class="op">[</span><span class="fl">250</span><span class="op">:</span><span class="fl">1500</span>, <span class="op">]</span> <span class="co"># We will use a subset that excludes dates with unreasonable values</span></span></code></pre></div>
 <ul>
 <li>Have a look at the column names:</li>
 </ul>
-<div class="sourceCode" id="cb180"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb165"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##  [1] "TIMESTAMP"           "TA_F"                "TA_F_QC"             "SW_IN_POT"           "SW_IN_F"            
-##  [6] "SW_IN_F_QC"          "LW_IN_F"             "LW_IN_F_QC"          "VPD_F"               "VPD_F_QC"           
-## [11] "PA_F"                "PA_F_QC"             "P_F"                 "P_F_QC"              "WS_F"               
-## [16] "WS_F_QC"             "USTAR"               "USTAR_QC"            "NETRAD"              "NETRAD_QC"          
-## [21] "PPFD_IN"             "PPFD_IN_QC"          "PPFD_OUT"            "PPFD_OUT_QC"         "SW_OUT"             
-## [26] "SW_OUT_QC"           "LW_OUT"              "LW_OUT_QC"           "CO2_F_MDS"           "CO2_F_MDS_QC"       
-## [31] "TS_F_MDS_1"          "TS_F_MDS_1_QC"       "SWC_F_MDS_1"         "SWC_F_MDS_1_QC"      "G_F_MDS"            
-## [36] "G_F_MDS_QC"          "LE_F_MDS"            "LE_F_MDS_QC"         "LE_CORR"             "LE_CORR_25"         
-## [41] "LE_CORR_75"          "LE_RANDUNC"          "H_F_MDS"             "H_F_MDS_QC"          "H_CORR"             
-## [46] "H_CORR_25"           "H_CORR_75"           "H_RANDUNC"           "NEE_VUT_REF"         "NEE_VUT_REF_QC"     
-## [51] "NEE_VUT_REF_RANDUNC" "NEE_VUT_25"          "NEE_VUT_50"          "NEE_VUT_75"          "NEE_VUT_25_QC"      
-## [56] "NEE_VUT_50_QC"       "NEE_VUT_75_QC"       "RECO_NT_VUT_REF"     "RECO_NT_VUT_25"      "RECO_NT_VUT_50"     
-## [61] "RECO_NT_VUT_75"      "GPP_NT_VUT_REF"      "GPP_NT_VUT_25"       "GPP_NT_VUT_50"       "GPP_NT_VUT_75"      
-## [66] "RECO_DT_VUT_REF"     "RECO_DT_VUT_25"      "RECO_DT_VUT_50"      "RECO_DT_VUT_75"      "GPP_DT_VUT_REF"     
-## [71] "GPP_DT_VUT_25"       "GPP_DT_VUT_50"       "GPP_DT_VUT_75"       "RECO_SR"             "RECO_SR_N"</code></pre>
 <p>The meaning and units for the variables are documented <a href="https://fluxnet.org/data/aboutdata/data-variables/">here</a>. The definition of the suffixes are provided <a href="https://fluxnet.org/data/fluxnet2015-dataset/fullset-data-product/">here</a>. The variables most relevant for this course are listed below.</p>
 <p>Meteorological data:</p>
 <ul>
@@ -141,7 +126,7 @@
 <li>NEE = Net Ecosystem Exchange (NEE = RECO - GPP) (<span class="math inline">\(\mu\)</span>mol CO<sub>2</sub> m<sup>-2</sup> s<sup>-1</sup>)</li>
 </ul>
 <p>The data are recorded using daily time steps. Observed time series may contain gaps. To address this, missing data can be filled using proxy datasets (e.g., ERA reanalysis) or statistical methods. The subscript <span class="math inline">\(F\)</span> (e.g. <code>TA_F</code>) indicates that the data have been gap-filled. Data collection and gap-filling methods vary across sites, so not all columns contain data. Let’s read in the available variables and create a time series.</p>
-<div class="sourceCode" id="cb182"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb166"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.html">ts</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">TA_F</span><span class="op">)</span></span>
 <span><span class="va">rsds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.html">ts</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">SW_IN_F</span><span class="op">)</span></span>
 <span><span class="va">rlds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.html">ts</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">LW_IN_F</span><span class="op">)</span></span>
@@ -155,14 +140,13 @@
 <span></span>
 <span><span class="va">time.series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.union.html">ts.union</a></span><span class="op">(</span><span class="va">tas</span>, <span class="va">rsds</span>, <span class="va">rlds</span>, <span class="va">vpd</span>, <span class="va">pr</span>, <span class="va">ws</span>, <span class="va">hfls</span>, <span class="va">hfss</span>, <span class="va">nee</span>, <span class="va">gpp</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">time.series</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-246-1.png" alt="" width="672"></div>
 </div>
 <div id="processing-data" class="section level2" number="9.2">
 <h2>
 <span class="header-section-number">9.2</span> Processing data<a class="anchor" aria-label="anchor" href="#processing-data"><i class="fas fa-link"></i></a>
 </h2>
 <p>Compute detrended anomalies. To do this efficiently, we define a function that we can apply to each variable.</p>
-<div class="sourceCode" id="cb183"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb167"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">detrend.anomalies.fun</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">dates</span>, <span class="va">values</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">dates</span>, <span class="va">values</span><span class="op">)</span></span>
 <span></span>
@@ -198,7 +182,7 @@
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html">return</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <p>Apply this function to the different variables and put them all into a single time series</p>
-<div class="sourceCode" id="cb184"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb168"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">TIMESTAMP</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"%Y%m%d"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">tas</span> <span class="op">&lt;-</span> <span class="fu">detrend.anomalies.fun</span><span class="op">(</span><span class="va">dates</span>, <span class="va">tas</span><span class="op">)</span></span>
@@ -214,7 +198,6 @@
 <span></span>
 <span><span class="va">time.series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.union.html">ts.union</a></span><span class="op">(</span><span class="va">tas</span>, <span class="va">rsds</span>, <span class="va">rlds</span>, <span class="va">vpd</span>, <span class="va">pr</span>, <span class="va">ws</span>, <span class="va">hfls</span>, <span class="va">hfss</span>, <span class="va">nee</span>, <span class="va">gpp</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">time.series</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-248-1.png" alt="" width="672"></div>
 </div>
 <div id="analysis" class="section level2" number="9.3">
 <h2>
@@ -225,7 +208,7 @@
 <span class="header-section-number">9.3.1</span> Granger causality<a class="anchor" aria-label="anchor" href="#granger-causality-1"><i class="fas fa-link"></i></a>
 </h3>
 <p>Conduct a Granger causality test that evaluates what meteorological variables drive net ecosystem exchange. To do this efficiently, we will create a function that shows how the p-value of a Granger causality test varies with increasing time lag:</p>
-<div class="sourceCode" id="cb185"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb169"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grangerPvaluesLags.fun</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">tsDat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.union.html">ts.union</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
 <span>  <span class="co"># Set the maximum lag to test</span></span>
@@ -241,7 +224,7 @@
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/ts.html">ts</a></span><span class="op">(</span><span class="va">p_values</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <p>Let’s apply this function to evaluate how the Granger-causality p-values change as time lags increase</p>
-<div class="sourceCode" id="cb186"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb170"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tas.p</span> <span class="op">&lt;-</span> <span class="fu">grangerPvaluesLags.fun</span><span class="op">(</span>x <span class="op">=</span> <span class="va">tas</span>, y <span class="op">=</span> <span class="va">nee</span><span class="op">)</span></span>
 <span><span class="va">rsds.p</span> <span class="op">&lt;-</span> <span class="fu">grangerPvaluesLags.fun</span><span class="op">(</span>x <span class="op">=</span> <span class="va">rsds</span>, y <span class="op">=</span> <span class="va">nee</span><span class="op">)</span></span>
 <span><span class="va">rlds.p</span> <span class="op">&lt;-</span> <span class="fu">grangerPvaluesLags.fun</span><span class="op">(</span>x <span class="op">=</span> <span class="va">rlds</span>, y <span class="op">=</span> <span class="va">nee</span><span class="op">)</span></span>
@@ -251,36 +234,27 @@
 <span></span>
 <span><span class="va">time.series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.union.html">ts.union</a></span><span class="op">(</span><span class="va">tas.p</span>, <span class="va">rsds.p</span>, <span class="va">rlds.p</span>, <span class="va">vpd.p</span>, <span class="va">pr.p</span>, <span class="va">ws.p</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">time.series</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-250-1.png" alt="" width="672"></div>
 <p><strong>Quiz Question 1</strong> What is the lowest p-value for near-surface air temperature?
 <!-- 0.1858128 --></p>
 <p><strong>Quiz Question 2</strong> What does this p-value tell you?
 <!-- Temperature anomalies do not Granger-cause NEE anomalies --></p>
 <p>Get the minimum p-value and corresponding time lag:</p>
-<div class="sourceCode" id="cb187"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb171"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">min.p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">time.series</span>, <span class="fl">2</span>, <span class="va">min</span><span class="op">)</span></span>
 <span><span class="va">lag.p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">time.series</span>, <span class="fl">2</span>, <span class="va">which.min</span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">min.p</span>, <span class="va">lag.p</span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">df</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">min.p</span><span class="op">)</span>, <span class="op">]</span> <span class="co"># Sort by p-value</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##             min.p lag.p
-## rsds.p 0.00140334     1
-## pr.p   0.01866099     1
-## ws.p   0.02932916     3
-## vpd.p  0.03524258    11
-## tas.p  0.18581284    11
-## rlds.p 0.29179068    14</code></pre>
 <p><strong>Quiz Question 3:</strong> Which meteorological variables Granger-cause net ecosystem exchange when using a p-value threshold of 0.05?
 <!-- Incoming solar radiation, precipitation, wind speed, vapor pressure deficit --></p>
 <p>Using Granger causality, explore to what extent precipitation (pr) and latent heat flux (hfls) are dynamically coupled:</p>
-<div class="sourceCode" id="cb189"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb172"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pr.gc.hfls</span> <span class="op">&lt;-</span> <span class="fu">grangerPvaluesLags.fun</span><span class="op">(</span>x <span class="op">=</span> <span class="va">pr</span>, y <span class="op">=</span> <span class="va">hfls</span><span class="op">)</span></span>
 <span><span class="va">hfls.gc.pr</span> <span class="op">&lt;-</span> <span class="fu">grangerPvaluesLags.fun</span><span class="op">(</span>x <span class="op">=</span> <span class="va">hfls</span>, y <span class="op">=</span> <span class="va">pr</span><span class="op">)</span></span>
 <span><span class="va">time.series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.union.html">ts.union</a></span><span class="op">(</span><span class="va">pr.gc.hfls</span>, <span class="va">hfls.gc.pr</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">time.series</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-252-1.png" alt="" width="672"></div>
 <p>Calculate the minimum p-values of both variables:</p>
-<div class="sourceCode" id="cb190"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb173"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">min.p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">time.series</span>, <span class="fl">2</span>, <span class="va">min</span><span class="op">)</span></span>
 <span><span class="va">lag.p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">time.series</span>, <span class="fl">2</span>, <span class="va">which.min</span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">min.p</span>, <span class="va">lag.p</span><span class="op">)</span></span>
@@ -296,7 +270,7 @@
 <ul>
 <li>Run the Univariate Early Warning Signal Assessment for GPP to evaluate how ecosystem resilience is changing.</li>
 </ul>
-<div class="sourceCode" id="cb191"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb174"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/duncanobrien/EWSmethods">EWSmethods</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">gpp</span></span>
@@ -310,9 +284,8 @@
 <span>  winsize <span class="op">=</span> <span class="fl">50</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">rolling_ews_eg</span>, y_lab <span class="op">=</span> <span class="st">"NEE anomaly"</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-254-1.png" alt="" width="672"></div>
 <p><strong>Quiz Question 5:</strong> What does a positive trend in 1-lag autocorrelation tell you?
-<!-- An increase in 1-lag autocorrelation suggests that the response time is decreasing. This could mean that ecosystem resilience is decreasing --></p>
+<!-- An increase in 1-lag autocorrelation suggests that the response time is increasing. This could mean that ecosystem resilience is decreasing --></p>
 <p><strong>Quiz Question 6:</strong> What does a positive trend standard deviation tell you?
 <!-- An increase in NEE variability is another indicator for decreasing ecosystem resilience.--></p>
 <p><strong>Quiz question 7:</strong> Do increasing trends in lag-1 autocorrelation and standard deviation of NEE prove that ecosystem resilience is declining?
@@ -327,45 +300,23 @@
 <ul>
 <li>Read in the data:</li>
 </ul>
-<div class="sourceCode" id="cb192"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb175"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51122000/shared_files/FLX_AU-GWW_FLUXNET2015_SUBSET_2013-2014_1-4/FLX_AU-GWW_FLUXNET2015_SUBSET_DD_2013-2014_1-4.csv"</span><span class="op">)</span></span></code></pre></div>
 <ul>
-<li>Extract the time series</li>
+<li><p>Extract the time series</p></li>
+<li><p>Compute detrended anomalies</p></li>
+<li><p>Conduct a Granger causality test that evaluates what meteorological variables drive net ecosystem exchange</p></li>
+<li><p>Get the minimum p-value and corresponding time lag</p></li>
 </ul>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-256-1.png" alt="" width="672"></div>
-<ul>
-<li>Compute detrended anomalies</li>
-</ul>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-258-1.png" alt="" width="672"></div>
-<ul>
-<li>Conduct a Granger causality test that evaluates what meteorological variables drive net ecosystem exchange</li>
-</ul>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-260-1.png" alt="" width="672"></div>
-<ul>
-<li>Get the minimum p-value and corresponding time lag</li>
-</ul>
-<pre><code>##               min.p lag.p
-## tas.p  0.000000e+00     2
-## vpd.p  1.110223e-14    13
-## pr.p   5.324630e-13    12
-## ws.p   2.726486e-11     1
-## rsds.p 1.115607e-08    14
-## rlds.p 8.828086e-06    14</code></pre>
 <p><strong>Quiz Question 8:</strong> Are there any meteorological variables that do not Granger-cause net ecosystem exchange?
 <!-- No --></p>
 <p>Using Granger causality, explore to what extent precipitation (pr) and latent heat flux (hfls) are dynamically coupled</p>
-<div class="inline-figure">
-<img src="figure-html/unnamed-chunk-262-1.png" alt="" width="672">
-Calculate the corresponding minimum p-values:</div>
-<pre><code>##                 min.p lag.p
-## pr.gc.hfls 0.00000000     4
-## hfls.gc.pr 0.04107451     7</code></pre>
+<p>Calculate the corresponding minimum p-values:</p>
 <p><strong>Quiz Question 9:</strong> Are latent heat flux and precipitation dynamically linked?
 <!-- Yes --></p>
 <ul>
 <li>Run the Univariate Early Warning Signal Assessment for GPP to evaluate how ecosystem resilience is changing.</li>
 </ul>
-<div class="inline-figure"><img src="figure-html/unnamed-chunk-264-1.png" alt="" width="672"></div>
 <p><strong>Quiz Question 10:</strong> Do these trends in lag-1 autocorrelation and standard deviation suggest a decrease in ecosystem resilience?
 <!-- No --></p>
 <p><strong>Quiz Reflection 1:</strong> What are the main things you learned in this tutorial?</p>

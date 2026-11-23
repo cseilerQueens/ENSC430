@@ -87,12 +87,12 @@
 <span></span>
 <span><span class="co"># Number of available variables</span></span>
 <span><span class="va">n.variables</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/unique.html">unique</a></span><span class="op">(</span><span class="va">data.all</span><span class="op">$</span><span class="va">Variable</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Number of Scnearios:"</span>, <span class="va">n.scenarios</span>, <span class="st">"Number of models:"</span>, <span class="va">n.models</span>, <span class="st">"Number of variables:"</span>, <span class="va">n.variables</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question 1:</strong> How many scenarios does the data base contain?
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Number of Scenarios:"</span>, <span class="va">n.scenarios</span>, <span class="st">"Number of models:"</span>, <span class="va">n.models</span>, <span class="st">"Number of variables:"</span>, <span class="va">n.variables</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question 1:</strong> How many scenarios does the database contain?
 <!-- 939 --></p>
-<p><strong>Quiz Question 2:</strong> How many models does the data base contain?
+<p><strong>Quiz Question 2:</strong> How many models does the database contain?
 <!-- 109 --></p>
-<p><strong>Quiz Question 3:</strong> How many variables does the data base contain?
+<p><strong>Quiz Question 3:</strong> How many variables does the database contain?
 <!-- 1393 --></p>
 <p>There are numerous scenarios, models, and variables to consider. However, not all models have been run for every scenario, and the variables often differ across models. Let’s identify which models are used in one of the fundamental scenarios: SSP2.</p>
 <div class="sourceCode" id="cb177"><pre class="downlit sourceCode r">
@@ -194,9 +194,9 @@
 <span>  <span class="st">"Price|Carbon"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">plot.iams</span><span class="op">(</span>scenario <span class="op">=</span> <span class="va">scenario</span>, <span class="va">variables</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question 5:</strong> Does the scenario contain a climate change mitigation policy that puts a price carbon emissions?
+<p><strong>Quiz Question 5:</strong> Does the scenario contain a climate change mitigation policy that puts a price on carbon emissions?
 <!-- No --></p>
-<p><strong>Quiz Question 6:</strong> What is the radiative forcing and temperature change in the year 2100?
+<p><strong>Quiz Question 6:</strong> What is the radiative forcing in the year 2100?
 <!-- 7.5 W/m2 --></p>
 <p>Let us now compare this result with the scenario SSP2-45</p>
 </div>
@@ -225,7 +225,7 @@
 <!-- 100 to 600 USD --></p>
 <p><strong>Quiz Question 9:</strong> What is the approximate range of carbon sequestration?
 <!-- 15,000 to 30,000 Mt CO2 per year --></p>
-<p><strong>Quiz Question 10:</strong> Are the emission reductions in SSP2-4.5 large enough to comply with the 2015 Paris Agreement?
+<p><strong>Quiz Question 10:</strong> Are the emission reductions under SSP2-4.5 sufficient to meet the 2015 Paris Agreement targets?
 <!-- No --></p>
 <p>Global annual CO<sub>2</sub> emissions were approximately 39 Gt CO<sub>2</sub> in 2025. Note that 1 Giga equals 1000 Mega, so 39 Gt CO<sub>2</sub> per year equal 39,000 Mt CO<sub>2</sub> per year.</p>
 <p><strong>Quiz Question 11:</strong> Are these emissions still consistent with SSP2-4.5 in 2026 (marked by the red vertical dashed line)?
@@ -252,7 +252,7 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">plot.iams</span><span class="op">(</span><span class="va">scenario</span>, <span class="va">variables</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question 12:</strong> What is the raditive forcing by the year 2100?
+<p><strong>Quiz Question 12:</strong> What is the radiative forcing by the year 2100?
 <!-- Around 6 W/m2 --></p>
 <p><strong>Quiz Question 13:</strong> What is the approximate range of temperature change by the year 2100 in the current policies and trend scenario?
 <!-- Between 3 and 3.5 K --></p>

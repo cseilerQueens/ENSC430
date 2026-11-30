@@ -371,6 +371,45 @@
 <span class="header-section-number">11.7</span> Zero Emission after 2025<a class="anchor" aria-label="anchor" href="#zero-emission-after-2025"><i class="fas fa-link"></i></a>
 </h2>
 <p>Repeat the exercise above but set all emission and uptake values to zero after 2025.</p>
+<div class="sourceCode" id="cb196"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Initialize hector core</span></span>
+<span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51122000/shared_files/input/hector_ssp370-zero.ini"</span></span>
+<span><span class="va">core</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jgcri.github.io/hector/reference/newcore.html">newcore</a></span><span class="op">(</span><span class="va">ini_file</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Run the model</span></span>
+<span><span class="fu"><a href="https://jgcri.github.io/hector/reference/run.html">run</a></span><span class="op">(</span><span class="va">core</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Obtain the results</span></span>
+<span><span class="va">results_default</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jgcri.github.io/hector/reference/fetchvars.html">fetchvars</a></span><span class="op">(</span><span class="va">core</span>, <span class="fl">1950</span><span class="op">:</span><span class="fl">2300</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Rename your results "df" (data frame). This is just for giving it a shorter name</span></span>
+<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">results_default</span></span>
+<span></span>
+<span><span class="co"># There are four output variables</span></span>
+<span><span class="va">categories</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/unique.html">unique</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">variable</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Set up a layout for multiple plots</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Loop through each category and create a plot for each category</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">categories</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="co"># Subset data frame</span></span>
+<span>  <span class="va">data</span> <span class="op">&lt;-</span> <span class="va">df</span><span class="op">[</span><span class="va">df</span><span class="op">$</span><span class="va">variable</span> <span class="op">==</span> <span class="va">categories</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="op">]</span></span>
+<span>  <span class="va">unit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/unique.html">unique</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">units</span><span class="op">)</span></span>
+<span>  <span class="co"># Plot data</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">year</span>, y <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">value</span>, ylab <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">categories</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">unit</span><span class="op">)</span>, xlab <span class="op">=</span> <span class="st">"Year"</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Plot corresponding emissions:</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51122000/shared_files/input/tables/ssp370_emiss-constraints_rf_CO2-zero.csv"</span>, skip <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/plot.html">plot</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">Date</span>, <span class="va">data</span><span class="op">$</span><span class="va">ffi_emissions</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"l"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"No GHG and aerosol emissions after 2025"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Year"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"PgC per year for CO2"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html">grid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Quiz Question 14:</strong> What happens to CO2 concentration and global mean surface temperature (GMST) if emissions drop to zero in the year 2025?
 <!-- CO2 concentration and GMST drop, but they don't return to their preindustrial values --></p>
 </div>
